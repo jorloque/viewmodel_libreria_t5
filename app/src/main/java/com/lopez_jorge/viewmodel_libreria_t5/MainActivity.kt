@@ -1,47 +1,39 @@
 package com.lopez_jorge.viewmodel_libreria_t5
 
+
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import com.lopez_jorge.viewmodel_libreria_t5.navigation.Navigation
 import com.lopez_jorge.viewmodel_libreria_t5.ui.theme.Viewmodel_libreria_t5Theme
+import com.lopez_jorge.viewmodel_libreria_t5.viewmodel.BookViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+
+        // Si se necesita el ViewModel en una variable no puede declararse dentro de un componente @Composable
+        val bookViewModel by viewModels<BookViewModel>()
+
         setContent {
             Viewmodel_libreria_t5Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                // A surface container using the 'background' color from the theme
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    Navigation(bookViewModel)
+                    // Si solo se necesita el View Model en un lugar se puede declarar al llamar al componente
+                    //Navigation(BookViewModel())
                 }
             }
         }
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Viewmodel_libreria_t5Theme {
-        Greeting("Android")
-    }
-}
